@@ -44,11 +44,3 @@ Run these commands from the repository root.
 | `RELEASE_ENABLED`      | Repository variable                                                         | Off by default. Set to `true` after EAS and store setup to enable release PRs and preview and production builds. |
 | `RELEASE_REVIEWER`     | Repository variable                                                         | Optional GitHub login to request reviews on release PRs.                                                         |
 | `GITHUB_TOKEN`         | Provided by GitHub Actions                                                  | Authenticates release management. No manual setup.                                                               |
-
-## Backward compatibility
-
-- **Supported clients:** Keep APIs, persisted data, and database migrations compatible with older supported clients.
-- **API field changes:** Prefer additive changes. When renaming a field, keep accepting the legacy field with one source of truth.
-- **Database migrations:** Keep them compatible with the previous backend version.
-- **Deprecations:** Mark deprecated elements as `// deprecated on YYYY-MM-DD: <replacement and compatibility reason>`.
-- **Breaking changes:** Flag them in the plan, explain their impact, and get explicit approval before making them or removing legacy behavior.
