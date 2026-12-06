@@ -10,9 +10,9 @@ This repository is a standalone Expo application. Run commands from the reposito
 
 ```bash
 bun install --frozen-lockfile                               # if needed
-bun run prebuild                                            # on native adjustements
 
 # Native build: only if the app is not installed yet or native code changed
+bun run prebuild
 CI=1 bunx expo run:ios --no-bundler --device "<device>"     # to build and install on the ios simulator
 CI=1 bunx expo run:android --no-bundler --device "<device>" # to build and install on the android emulator
 
@@ -20,7 +20,8 @@ CI=1 bunx expo run:android --no-bundler --device "<device>" # to build and insta
 bun run start:ios                                           # reuses the booted simulator, or boots the default one
 bun run start:android                                       # opens the app on a connected emulator or device
 
-bun run web                                                 # to run web server (on `http://localhost:8081/`)
+# Web server
+bun run web                                                 # then accessible at `http://localhost:8081/`
 ```
 
 ### How to run Quality Checks
