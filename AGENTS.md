@@ -27,10 +27,10 @@ bun run start
 bun run web
 ```
 
-Then, access, using configured simulator or browser:
+Then, access:
 
-- Metro server at `http://127.0.0.1:8081/`
-- Web server at `http://127.0.0.1:8081/`
+- Metro server at `http://127.0.0.1:8081/` using configured simulator
+- Web server at `http://127.0.0.1:8081/` using configured browser
 
 ### How to run Quality Checks
 
