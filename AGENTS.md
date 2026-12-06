@@ -12,9 +12,13 @@ This repository is a standalone Expo application. Run commands from the reposito
 bun install --frozen-lockfile                               # if needed
 bun run prebuild                                            # on native adjustements
 
-bun run start                                               # to run Metro for ios/android (background, keep alive)
-CI=1 bunx expo run:ios --no-bundler --device "<device>"     # to build and open the ios simulator
-CI=1 bunx expo run:android --no-bundler --device "<device>" # to build and open the android emulator
+# Native build: only if the app is not installed yet or native code changed
+CI=1 bunx expo run:ios --no-bundler --device "<device>"     # to build and install on the ios simulator
+CI=1 bunx expo run:android --no-bundler --device "<device>" # to build and install on the android emulator
+
+# Daily use: Metro + open the installed app (background, keep alive)
+bun run start:ios                                           # reuses the booted simulator, or boots the default one
+bun run start:android                                       # opens the app on a connected emulator or device
 
 bun run web                                                 # to run web server (on `http://localhost:8081/`)
 ```

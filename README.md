@@ -17,6 +17,7 @@ Run these commands from the repository root.
 | `OPENAPI_URL='<url-or-path>' bun run api:sync` | Regenerate API clients, hooks, types and schemas                                                                    |
 | `bun run pull` / `bun run pull:preview`        | Pull EAS variables into `.env.local`. Requires EAS authentication and project access; may prompt for project setup. |
 | `bun run start`                                | Start Metro for native development builds                                                                           |
+| `bun run start:ios` / `bun run start:android`  | Start Metro and open the installed app on a running simulator or emulator                                           |
 | `bun run prebuild`                             | Regenerate Android and iOS projects (replaces generated directories)                                                |
 | `bun run ios` / `bun run android`              | Build and run on a device; Metro starts separately                                                                  |
 | `bun run web`                                  | Start the Expo Web development server                                                                               |
