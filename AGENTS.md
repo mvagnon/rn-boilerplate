@@ -9,18 +9,18 @@ This repository is a standalone Expo application. Run commands from the reposito
 ### How to Run Locally
 
 ```bash
-bun install --frozen-lockfile                                       # if needed
-bun run prebuild                                                    # on native adjustements
-CI=1 bunx expo run:ios --no-bundler --device "iPhone 18 Pro"        # to run ios simulator
-CI=1 bunx expo run:android --no-bundler --device "Pixel_9_API_35"   # to run android simulator
-CI=1 bun run web                                                    # to run web server (on `http://localhost:8081/`)
+bun install --frozen-lockfile                                                               # if needed
+bun run prebuild                                                                            # on native adjustements
+CI=1 EXPO_UNSTABLE_MCP_SERVER=1 bunx expo run:ios --no-bundler --device "<device>"          # to run ios simulator
+CI=1 EXPO_UNSTABLE_MCP_SERVER=1 bunx expo run:android --no-bundler --device "<device>"      # to run android simulator
+CI=1 bun run web                                                                            # to run web server (on `http://localhost:8081/`)
 ```
 
 ### How to run Quality Checks
 
 ```bash
-bun run staticchecks    # or bun run staticchecks <test-path-or-pattern>
-bun run build           # once upon a time
+bun run staticchecks
+bun run build # once upon a time
 ```
 
 ## Architecture

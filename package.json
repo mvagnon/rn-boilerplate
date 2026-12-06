@@ -3,7 +3,6 @@
   "main": "index.js",
   "version": "1.0.0",
   "scripts": {
-    "dev": "bun run web",
     "api:sync": "orval",
     "pull": "bunx eas-cli env:pull --environment development --path .env.local",
     "pull:preview": "bunx eas-cli env:pull --environment preview --path .env.local",
@@ -16,14 +15,7 @@
     "typecheck": "tsc --noEmit",
     "knip": "knip",
     "staticchecks": "bun run lint && bun run typecheck && bun run knip",
-    "preview": "bunx eas-cli build --platform all --profile preview --auto-submit",
-    "preview:android": "bunx eas-cli build --platform android --profile preview",
-    "preview:ios": "bunx eas-cli build --platform ios --profile preview --auto-submit",
-    "prod": "bunx eas-cli build --platform all --profile production --auto-submit",
-    "prod:android": "bunx eas-cli build --platform android --profile production",
-    "prod:ios": "bunx eas-cli build --platform ios --profile production --auto-submit",
-    "update": "bunx eas-cli update --channel production --environment production",
-    "dev:rn": "bun run dev"
+    "update": "bunx eas-cli update --channel production --environment production"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.105.3",

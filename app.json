@@ -9,7 +9,8 @@
     "scheme": "rnboilerplate",
     "userInterfaceStyle": "automatic",
     "android": {
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.matthieu7140.rnboilerplate"
     },
     "web": {
       "output": "static"
@@ -23,11 +24,15 @@
           "logoWidth": 134
         }
       ],
-      "./plugins/with-android-r8"
+      "./plugins/with-android-r8",
+      "./plugins/with-ios-scene"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.matthieu7140.rnboilerplate"
     }
   }
 }
