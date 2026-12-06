@@ -9,26 +9,25 @@ This repository is a standalone Expo application. Run commands from the reposito
 ### How to Run Locally
 
 ```bash
-bun install --frozen-lockfile                               # if needed
+bun install --frozen-lockfile                   # If needed.
+bun run pull                                    # To get .env.local.
 
-# Native build: only if the app is not installed yet or native code changed
-bun run prebuild
-CI=1 bunx expo run:ios --no-bundler --device "<device>"     # to build and install on the ios simulator
-CI=1 bunx expo run:android --no-bundler --device "<device>" # to build and install on the android emulator
+# Native build: only if specific scenarios.
+bun run prebuild                                # If native code changed.
+CI=1 bun run <ios|android> --device "<device>"  # If the app is not installed yet, run Metro on `http://127.0.0.1:8081/`.
 
-# Daily use: Metro + open the installed app (background, keep alive)
-bun run start:ios                                           # reuses the booted simulator, or boots the default one
-bun run start:android                                       # opens the app on a connected emulator or device
+# Daily use
+bun run start                                   # Run Metro at `http://127.0.0.1:8081/`.
 
 # Web server
-bun run web                                                 # then accessible at `http://localhost:8081/`
+bun run web                                     # Accessible at `http://127.0.0.1:8081/`.
 ```
 
 ### How to run Quality Checks
 
 ```bash
 bun run staticchecks
-bun run build # once upon a time
+bun run build # Once upon a time
 ```
 
 ## Architecture
