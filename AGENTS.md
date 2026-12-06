@@ -1,47 +1,29 @@
 # Project Technical Instructions
 
+## Introduction
+
 This repository is a standalone Expo application. Run commands from the repository root.
 
-## QA & Runtime
+## Runtime & QA
 
-### Dev Server (Web)
-
-If needed:
+### How to Run Locally
 
 ```bash
-bun install --frozen-lockfile
+bun install --frozen-lockfile                                       # if needed
+bun run prebuild                                                    # on native adjustements
+CI=1 bunx expo run:ios --no-bundler --device "iPhone 18 Pro"        # to run ios simulator
+CI=1 bunx expo run:android --no-bundler --device "Pixel_9_API_35"   # to run android simulator
+CI=1 bun run web                                                    # to run web server (on `http://localhost:8081/`)
 ```
 
-Then:
+### How to run Quality Checks
 
 ```bash
-bun run dev
-```
-
-### Cleanup
-
-Task-owned development servers only; shared instances remain untouched.
-
-### Quality Checks
-
-```bash
-bun run staticchecks
-```
-
-## Orval API Sync
-
-Pass an OpenAPI URL or local file path to regenerate the API clients, hooks, types, and schemas:
-
-```bash
-OPENAPI_URL='<url-or-path>' bun run api:sync
+bun run staticchecks    # or bun run staticchecks <test-path-or-pattern>
+bun run build           # once upon a time
 ```
 
 ## Architecture
-
-Use a simple, feature-oriented architecture centered around Orval generations.
-Do not use wrappers and abstractions around Orval generations.
-This layout describes responsibilities, not a file inventory.
-Add feature-style folders at the shared level only when genuinely needed across features.
 
 ```text
 src/
@@ -74,10 +56,17 @@ Pass an OpenAPI URL or local file path to regenerate the API clients, hooks, typ
 OPENAPI_URL='<url-or-path>' bun run api:sync
 ```
 
-## Backward compatibility
+## Backward Compatibility
 
 - **Supported clients:** Keep APIs, persisted data, and database migrations compatible with older supported clients.
 - **API field changes:** Prefer additive changes. When renaming a field, keep accepting the legacy field with one source of truth.
 - **Database migrations:** Keep them compatible with the previous backend version.
 - **Deprecations:** Mark deprecated elements as `// deprecated on YYYY-MM-DD: <replacement and compatibility reason>`.
 - **Breaking changes:** Flag them in the plan, explain their impact, and get explicit approval before making them or removing legacy behavior.
+
+## Publication
+
+Follow the [Conventional Commits spec](https://raw.githubusercontent.com/conventional-commits/conventionalcommits.org/master/content/v1.0.0/index.md).
+
+Release Please reads the commit messages to generate releases: `fix:` bumps the patch version, `feat:` bumps the minor version, and `!` or a `BREAKING CHANGE:` footer bumps the major version.
+Commit messages also become the changelog entries, so write them for readers of the changelog.

@@ -3,11 +3,9 @@
 
 # React Native Boilerplate
 
+## Introduction
+
 Standalone Expo application using React Native, Expo Router, and EAS.
-
-## Reference
-
-See [AGENTS.md](./AGENTS.md) for technical guidelines.
 
 ## Commands
 
@@ -23,18 +21,18 @@ Run these commands from the repository root.
 | `bun run start`                                    | Start Metro for native development builds                                                                           |
 | `bun run prebuild`                                 | Regenerate Android and iOS projects (replaces generated directories)                                                |
 | `bun run ios` / `bun run android`                  | Build and run on a device; Metro starts separately                                                                  |
-| `bun run staticchecks`                             | Run lint, TypeScript and Knip checks                                                                                |
+| `bun run staticchecks <test-path-or-pattern>`      | Run lint, TypeScript and Knip checks                                                                                |
 | `bun run preview` / `bun run prod`                 | Build both platforms and submit store candidates                                                                    |
 | `bun run preview:ios` / `bun run prod:ios`         | Build and submit to TestFlight                                                                                      |
 | `bun run preview:android` / `bun run prod:android` | Build Android without submitting                                                                                    |
 | `bun run update --message "Fix description"`       | Publish a production OTA update                                                                                     |
 
-## Environment variables
+## Environment Variables
 
-| Variable              | Where to set it                 | Purpose and requirement                                            |
-| --------------------- | ------------------------------- | ------------------------------------------------------------------ |
-| `EXPO_PUBLIC_API_URL` | `.env.local` or EAS environment | Required for API calls. The URL must be reachable from the device. |
-| `OPENAPI_URL`         | When running `bun run api:sync` | OpenAPI URL or local path. Required only for generation.           |
+```bash
+EXPO_PUBLIC_API_URL=         # Required for API calls. The URL must be reachable from the device.
+OPENAPI_URL=                 # OpenAPI URL or local path. Required only for generation.
+```
 
 ## CI/CD
 
