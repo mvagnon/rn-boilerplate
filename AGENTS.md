@@ -27,7 +27,6 @@ bun run web                                     # Accessible at `http://127.0.0.
 
 ```bash
 bun run staticchecks
-bun run build # Once upon a time
 ```
 
 ## Architecture
