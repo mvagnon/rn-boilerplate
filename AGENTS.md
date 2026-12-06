@@ -8,6 +8,10 @@ This repository is a standalone Expo application. Run commands from the reposito
 
 ### How to Run Locally
 
+Associated services:
+
+- `<backend-service>`
+
 ```bash
 bun install --frozen-lockfile                   # If needed.
 bun run pull                                    # To get .env.local.
@@ -17,11 +21,16 @@ bun run prebuild                                # If native code changed.
 CI=1 bun run <ios|android> --device "<device>"  # If the app is not installed yet, run Metro on `http://127.0.0.1:8081/`.
 
 # Daily use
-bun run start                                   # Run Metro at `http://127.0.0.1:8081/`.
+bun run start
 
 # Web server
-bun run web                                     # Accessible at `http://127.0.0.1:8081/`.
+bun run web
 ```
+
+Then, access, using configured simulator or browser:
+
+- Metro server at `http://127.0.0.1:8081/`
+- Web server at `http://127.0.0.1:8081/`
 
 ### How to run Quality Checks
 
