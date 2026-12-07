@@ -67,6 +67,12 @@ OPENAPI_URL='<url-or-path>' bun run api:sync
 
 Note: do not edit generated files.
 
+### Production OTA Update
+
+```bash
+bun run update --message "Fix description"
+```
+
 ## Backward Compatibility
 
 - **Supported clients:** Keep APIs, persisted data, and database migrations compatible with older supported clients.
